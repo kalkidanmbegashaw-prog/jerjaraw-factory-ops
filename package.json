@@ -1,0 +1,16 @@
+{
+  "name": "factory-ops",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @factory-ops/api dev",
+    "dev:web": "pnpm --filter @factory-ops/web dev",
+    "dev:mobile": "pnpm --filter @factory-ops/mobile start",
+    "db:push": "pnpm --filter @factory-ops/api db:push",
+    "db:seed": "pnpm --filter @factory-ops/api db:seed",
+    "test": "pnpm --filter @factory-ops/api test"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0"
+  }
+}
