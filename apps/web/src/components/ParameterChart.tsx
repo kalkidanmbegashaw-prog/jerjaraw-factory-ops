@@ -76,8 +76,7 @@ export function ParameterChart({ seriesByMetric }: ParameterChartProps) {
                   </span>
                   <span className={pt.alert ? "text-red-600 font-semibold" : "text-slate-600"}>
                     {pt.value.toLocaleString()}
-                    {pt.unit ? ` ${pt.unit}` : ""}
-                    {pt.secondary !== undefined ? ` / ${pt.secondary.toLocaleString()}` : ""}
+                    {pt.unit ? ` ${pt.unit}` : ""} {pt.secondary !== undefined ? ` / ${pt.secondary.toLocaleString()}` : ""}
                   </span>
                 </div>
                 <div className="relative h-3 rounded bg-slate-100 overflow-hidden">
@@ -85,12 +84,7 @@ export function ParameterChart({ seriesByMetric }: ParameterChartProps) {
                     className={`h-full rounded ${
                       pt.alert ? "bg-red-600" : "bg-slate-900"
                     }`}
-                    style={{ width: `${pct}%` }}
-                  />
-                  {targetPct !== null && (
-                    <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-amber-500"
-                      style={{ left: `${targetPct}%` }}
+                    style={{ width: `${pct}\%` }} /> {targetPct !== null && ( <div className="absolute top-0 bottom-0 w-0.5 bg-amber-500" style={{ left: `${targetPct}%` }}
                       title="Target / Reorder threshold"
                     />
                   )}
