@@ -128,19 +128,19 @@ stock: stockRows.map((row: any) => ({
             <div className="bg-white border rounded-lg p-4">
               <p className="text-xs text-slate-500">Sales Invoiced</p>
               <p className="text-xl font-bold mt-1">
-                {summary.financials.invoiced.toLocaleString()}
+                {(summary.financials?.invoiced ?? summary.financials?.invoicesTotal ?? 0).toLocaleString()}
               </p>
             </div>
             <div className="bg-white border rounded-lg p-4">
               <p className="text-xs text-slate-500">Cash Collected</p>
               <p className="text-xl font-bold text-green-700 mt-1">
-                {summary.financials.paymentsReceived.toLocaleString()}
+                {(summary.financials?.paymentsReceived ?? summary.financials?.paymentsReceivedTotal ?? 0).toLocaleString()}
               </p>
             </div>
             <div className="bg-white border rounded-lg p-4">
               <p className="text-xs text-slate-500">Supplier Payments</p>
               <p className="text-xl font-bold text-blue-700 mt-1">
-                {summary.financials.paymentsMade.toLocaleString()}
+                {(summary.financials?.paymentsMade ?? summary.financials?.paymentsMadeTotal ?? 0).toLocaleString()}
               </p>
             </div>
             <div className="bg-white border rounded-lg p-4">
