@@ -1,5 +1,6 @@
 "use client";
 
+import { ParameterChart, type ChartMetric, type SeriesPoint } from "../../components/ParameterChart";
 import { useEffect, useState } from "react";
 
 type DailySummary = {
@@ -32,6 +33,7 @@ type DailySummary = {
 export default function DashboardPage() {
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [summary, setSummary] = useState<DailySummary | null>(null);
+  const [stockRows, setStockRows] = useState([]);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -63,6 +65,39 @@ export default function DashboardPage() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
+const seriesByMetric: Record<ChartMetric, SeriesPoint[]> = {
+production: (summary?.production ?? []).map((row: any) => ({
+  label: row.productName ?? row.sku ?? "Product",
+  value: Number(row.actualGoodQty ?? 0),
+  secondary: Number(row.targetQty ?? 0),
+  unit: row.unit ?? "",
+})),
+scrap: (summary?.production ?? []).map((row: any) => {
+  const scrapPct = Number(row.scrapPct ?? 0);
+  return {
+    label: row.productName ?? row.sku ?? "Product",
+    value: scrapPct,
+    unit: "%",
+    alert: scrapPct >= 5,
+  };
+}),
+financials: summary?.financials
+  ? [
+      { label: "Sales Invoiced", value: Number(summary.financials.invoicesTotal ?? 0), unit: "ETB" },
+      { label: "Cash Collected", value: Number(summary.financials.paymentsReceivedTotal ?? 0), unit: "ETB" },
+      { label: "Purchase Bills", value: Number(summary.financials.purchaseBillsTotal ?? 0), unit: "ETB" },
+      { label: "Supplier Payments", value: Number(summary.financials.paymentsMadeTotal ?? 0), unit: "ETB" },
+    ]
+  : [],
+stock: stockRows.map((row: any) => ({
+  label: row.name,
+  value: Number(row.qtyOnHand ?? 0),
+  secondary: Number(row.reorderLevel ?? 0),
+  unit: row.unit ?? "",
+  alert: Boolean(row.isLowStock ?? Number(row.qtyOnHand ?? 0) <= Number(row.reorderLevel ?? 0)),
+})),
+};
+
 
   return (
     <main className="p-6 max-w-5xl mx-auto space-y-6">
@@ -148,6 +183,7 @@ export default function DashboardPage() {
             )}
           </section>
         </>
+          <ParameterChart seriesByMetric={seriesByMetric} />
       )}
     </main>
   );
