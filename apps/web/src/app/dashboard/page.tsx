@@ -52,6 +52,8 @@ export default function DashboardPage() {
         if (!res.ok) throw new Error(`Failed to load summary (${res.status}). Please sign in first.`);
         const json = await res.json();
         setSummary(json.data);
+        const stockRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/inventory/stock`, { headers: { Authorization: `Bearer ${localStorage.getItem("access_token") ?? ""}` } });
+        if (stockRes.ok) { const stockJson = await stockRes.json(); if (Array.isArray(stockJson?.data)) setStockRows(stockJson.data); }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load");
       }
