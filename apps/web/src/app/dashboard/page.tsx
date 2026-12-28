@@ -85,10 +85,10 @@ scrap: (summary?.production ?? []).map((row: any) => {
 }),
 financials: summary?.financials
   ? [
-      { label: "Sales Invoiced", value: Number(summary.financials.invoicesTotal ?? 0), unit: "ETB" },
-      { label: "Cash Collected", value: Number(summary.financials.paymentsReceivedTotal ?? 0), unit: "ETB" },
-      { label: "Purchase Bills", value: Number(summary.financials.purchaseBillsTotal ?? 0), unit: "ETB" },
-      { label: "Supplier Payments", value: Number(summary.financials.paymentsMadeTotal ?? 0), unit: "ETB" },
+      { label: "Sales Invoiced", value: Number(summary.financials.invoiced ?? 0), unit: "ETB" },
+      { label: "Cash Collected", value: Number(summary.financials.paymentsReceived ?? 0), unit: "ETB" },
+      { label: "Purchase Bills", value: Number(summary.financials.purchaseBills ?? 0), unit: "ETB" },
+      { label: "Supplier Payments", value: Number(summary.financials.paymentsMade ?? 0), unit: "ETB" },
     ]
   : [],
 stock: stockRows.map((row: any) => ({
@@ -130,19 +130,19 @@ stock: stockRows.map((row: any) => ({
             <div className="bg-white border rounded-lg p-4">
               <p className="text-xs text-slate-500">Sales Invoiced</p>
               <p className="text-xl font-bold mt-1">
-                {(summary.financials?.invoiced ?? summary.financials?.invoicesTotal ?? 0).toLocaleString()}
+                {(summary.financials?.invoiced ?? 0).toLocaleString()}
               </p>
             </div>
             <div className="bg-white border rounded-lg p-4">
               <p className="text-xs text-slate-500">Cash Collected</p>
               <p className="text-xl font-bold text-green-700 mt-1">
-                {(summary.financials?.paymentsReceived ?? summary.financials?.paymentsReceivedTotal ?? 0).toLocaleString()}
+                {(summary.financials?.paymentsReceived ?? 0).toLocaleString()}
               </p>
             </div>
             <div className="bg-white border rounded-lg p-4">
               <p className="text-xs text-slate-500">Supplier Payments</p>
               <p className="text-xl font-bold text-blue-700 mt-1">
-                {(summary.financials?.paymentsMade ?? summary.financials?.paymentsMadeTotal ?? 0).toLocaleString()}
+                {(summary.financials?.paymentsMade ?? 0).toLocaleString()}
               </p>
             </div>
             <div className="bg-white border rounded-lg p-4">
@@ -184,8 +184,8 @@ stock: stockRows.map((row: any) => ({
               </table>
             )}
           </section>
-        </>
           <ParameterChart seriesByMetric={seriesByMetric} />
+        </>
       )}
     </main>
   );
